@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pani Puri Festival – Street Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #fff6d5, #e6ffe6);
+      overflow-x: hidden;
+    }
+
+    /* Floating pani puris */
+    .puri {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #ffe08a, #d4a017);
+      opacity: 0.8;
+      animation: floatDown linear infinite;
+      z-index: 1;
+    }
+
+
+
+    @keyframes floatDown {
+      from {
+        transform: translateY(-60px);
+      }
+
+      to {
+        transform: translateY(120vh);
+      }
+    }
+
+    /* Mint leaves */
+    .mint {
+      position: absolute;
+      width: 14px;
+      height: 20px;
+      background: #2ecc71;
+      border-radius: 50% 50% 50% 0;
+      opacity: 1;
+      animation: drift 14s linear infinite;
+      z-index: 1;
+    }
+
+    /* @keyframes drift {
+      from { transform: translateX(-50px) rotate(0deg); }
+      to { transform: translateX(110vw) rotate(360deg); }
+    } */
+
+    header {
+      text-align: center;
+      padding: 160px 20px 80px;
+      position: relative;
+      z-index: 5000;
+    }
+
+
+    header h1 {
+      font-size: 54px;
+      color: #1f7a1f;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-top: 80px;
+    }
+
+    header p {
+      font-size: 20px;
+      /* margin-top: 10px; */
+      padding-top: 0px;
+      color: #444;
+    }
+
+    .bottles {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 70px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .bottle {
+      width: 50px;
+      height: 110px;
+      border-radius: 10px 10px 30px 30px;
+      /* animation: popIn 0.8s ease forwards; */
+      /* transform: scale(0); */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Bottle ingredient animation */
+    .bottle {
+      position: relative;
+      overflow: visible;
+    }
+
+    .bottle {
+      width: 50px;
+      height: 110px;
+      border-radius: 10px 10px 30px 30px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      /* animation: popIn 0.6s ease forwards; */
+    }
+
+    /* Bottle colors */
+    .mint {
+      background: #2ecc71;
+    }
+
+    .spicy {
+      background: #e74c3c;
+    }
+
+    .sweet {
+      background: #f1c40f;
+    }
+
+    .jeera {
+      background: #e67e22;
+    }
+
+    .hing {
+      background: #9acd32;
+    }
+
+    .lemon {
+      background: #27ae60;
+    }
+
+    /* Bottle cap */
+   .cap {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 16px;
+  border-radius: 6px;
+
+  background: linear-gradient(to bottom, #444, #111);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.2),
+    0 3px 6px rgba(0,0,0,0.3);
+
+  animation: capWiggle 3s ease-in-out infinite;
+}
+
+
+
+
+    /* Drip */
+    .bottle::before {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 10px;
+      background: inherit;
+      border-radius: 50%;
+      opacity: 0;
+      animation: drip 2.5s infinite ease-in;
+    }
+
+    @keyframes drip {
+      0% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0;
+      }
+
+      30% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateX(-50%) translateY(18px);
+        opacity: 0;
+      }
+    }
+
+    .spicy::before {
+      animation-duration: 1.4s;
+    }
+
+    .sweet::before {
+      width: 10px;
+      height: 14px;
+      border-radius: 50%;
+      animation-duration: 3s;
+    }
+
+    .mint::after {
+      content: "🌿 🌿";
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+      opacity: 0;
+      animation: ingredientPop 4s infinite ease-in-out;
+    }
+
+    /* .mint::before {
+  content: "🌿";
+  position: absolute;
+  top: -40px;
+  left: 60%;
+  font-size: 18px;
+  opacity: 0;
+  animation: ingredientPop 4s infinite ease-in-out;
+} */
+
+    .bottle:hover {
+      animation: bounce 0.4s ease;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+
+    .bottle::after {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      opacity: 0;
+      animation: ingredientPop 3s infinite ease-in-out;
+    }
+
+    @keyframes ingredientPop {
+      0% {
+        transform: translateX(-50%) translateY(10px) scale(0.5);
+        opacity: 0;
+      }
+
+      40% {
+        opacity: 1;
+      }
+
+      60% {
+        transform: translateX(-50%) translateY(-12px) scale(1.2);
+      }
+
+      100% {
+        transform: translateX(-50%) translateY(-20px) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+
+    /* @keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+} */
+
+    /* .bottle {
+  transition: transform 0.25s ease;
+}
+
+.bottle:hover {
+  transform: translateY(-6px);
+} */
+
+
+    .bottle {
+      transition:
+        transform 0.35s cubic-bezier(.34, 1.56, .64, 1),
+        box-shadow 0.35s ease;
+    }
+
+    /* Liquid hover effect */
+    .bottle:hover {
+      transform:
+        translateY(-6px) rotate(-2deg) scale(1.03, 0.97);
+      /* liquid squash */
+
+      box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .bottle:nth-child(even):hover {
+      transform:
+        translateY(-6px) rotate(2deg) scale(1.03, 0.97);
+    }
+
+    section {
+      padding: 80px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    /* Splash effect */
+    .splash {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(46, 204, 113, 0.6);
+      border-radius: 50%;
+      animation: splash 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes splash {
+      to {
+        transform: scale(8);
+        opacity: 0;
+      }
+    }
+
+    .flavour-dot {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+    }
+
+    /* Green chilli */
+    .chilli {
+      width: 14px;
+      height: 50px;
+      background: linear-gradient(#2ecc71, #1e8449);
+      border-radius: 10px;
+      margin: 10px auto;
+      animation: wiggle 2s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(10deg);
+      }
+    }
+
+    .snacks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 20px;
+      border: none;
+      background: #1f7a1f;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .price {
+      color: #888;
+      margin-top: 6px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 5;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+
+    body.night footer{
+      color: #ffffff7a
+    }
+
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 42px;
+        margin-top: 150px;
+      }
+
+      header p {
+        font-size: 14px;
+
+      }
+      .hanging-packet-img{
+        left: 0px;
+      }
+      .packet1{
+        left: 0%;
+      }
+      .packet2{
+        left: 20%;
+      }
+      .packet3{
+        left: 40%;
+      }
+    }
+
+    .mint::after {
+      content: "🌿";
+      animation-delay: 0s;
+    }
+
+    .spicy::after {
+      content: "🌶️";
+      animation-delay: 0.5s;
+    }
+
+    .sweet::after {
+      content: "🍬";
+      animation-delay: 1s;
+    }
+
+    .jeera::after {
+      content: "✨";
+      animation-delay: 1.5s;
+    }
+
+    .hing::after {
+      content: "🔥";
+      animation-delay: 2s;
+    }
+
+    .lemon::after {
+      content: "🍋";
+      animation-delay: 2.5s;
+    }
+
+
+    .bottle.squeeze {
+      animation: squeeze 0.4s ease;
+    }
+
+    @keyframes squeeze {
+      0% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(0.92, 1.08);
+      }
+
+      60% {
+        transform: scale(1.05, 0.95);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+
+
+    /* .steam {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 6px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      opacity: 0;
+      animation: steamUp 3s infinite ease-in-out;
+    }
+
+    @keyframes steamUp {
+      0% {
+        transform: translateX(-50%) translateY(0) scale(0.6);
+        opacity: 0;
+      }
+
+      30% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateX(-50%) translateY(-40px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    body.night {
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white;
+    }
+
+    body.night .card {
+      background: #1e2a38;
+      color: white;
+    }
+
+    body.night header h1 {
+      color: #f5d76e;
+    } */
+
+    .street-light {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 223, 100, 0.4) 0%, transparent 70%);
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body.night .street-light {
+      opacity: 1;
+    }
+
+
+    /* Wooden Cart Board */
+    /* CART CONTAINER */
+    .cart-container {
+      position: relative;
+      width: 90%;
+      max-width: 700px;
+      margin: 25px auto 0;
+    }
+
+    /* Wooden Board */
+    .cart-board {
+      height: 55px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(90deg,
+          #c68642 0px,
+          #c68642 30px,
+          #b57434 30px,
+          #b57434 60px);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 4px 6px rgba(255, 255, 255, 0.25),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Extra subtle wood grain */
+    .cart-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.05),
+          rgba(0, 0, 0, 0.05) 2px,
+          transparent 2px,
+          transparent 6px);
+      border-radius: 8px;
+    }
+
+    /* Hanging Cloth */
+    .cart-cloth {
+      height: 25px;
+      background: linear-gradient(to bottom,
+          #ff4d4d,
+          #cc0000);
+      border-radius: 0 0 8px 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cloth folds */
+    .cart-cloth::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg,
+          rgba(0, 0, 0, 0.15),
+          rgba(0, 0, 0, 0.15) 10px,
+          transparent 10px,
+          transparent 20px);
+    }
+
+    /* Wheels */
+    .cart-wheel {
+      position: absolute;
+      bottom: -40px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #444 25%, #111 70%);
+      border: 6px solid #222;
+      overflow: hidden;
+      transition: transform 0.2s linear;
+    }
+
+    /* Spokes */
+    .cart-wheel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-conic-gradient(#999 0deg 10deg,
+          transparent 10deg 30deg);
+      opacity: 0.6;
+    }
+
+    .cart-wheel.left {
+      left: 10%;
+    }
+
+    .cart-wheel.right {
+      right: 10%;
+    }
+
+    /* Night mode wood */
+    body.night .cart-board {
+      background: repeating-linear-gradient(90deg,
+          #6b3e1f 0px,
+          #6b3e1f 30px,
+          #5a3319 30px,
+          #5a3319 60px);
+    }
+
+    /* Bulb string */
+    .cart-lights {
+      position: absolute;
+      top: -25px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 10px;
+      background: #ffd54f;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 200, 80, 0.8);
+      animation: bulbGlow 2s infinite alternate;
+    }
+
+    @keyframes bulbGlow {
+      from {
+        opacity: 0.6;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Slight dim in day mode */
+    body:not(.night) .bulb {
+      opacity: 0.4;
+    }
+
+    /* Cart Frame Structure */
+    .cart-frame {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 240px;
+      pointer-events: none;
+    }
+
+    /* Left & Right vertical poles */
+    .cart-pole {
+      position: absolute;
+      bottom: 55px;
+      /* starts above board */
+      width: 12px;
+      height: 380px;
+      background: linear-gradient(to right, #8b5a2b, #5a3319);
+      border-radius: 4px;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .cart-pole.left {
+      left: 5%;
+    }
+
+    .cart-pole.right {
+      right: 5%;
+    }
+
+    /* Top horizontal bar */
+    .cart-top-bar {
+      position: absolute;
+      top: -200px;
+      left: 5%;
+      width: 90%;
+      height: 14px;
+      background: linear-gradient(to right, #8b5a2b, #5a3319);
+      border-radius: 6px;
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Cart Roof */
+
+    /* Cloth Canopy Roof */
+    /* .cart-roof {
+  position: absolute;
+  top: -420px;
+  width: 100%;
+  height: 70px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff4d4d 0px,
+    #ff4d4d 40px,
+    #ffffff 40px,
+    #ffffff 80px
+  );
+  border-radius: 50px 50px 0 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  overflow: hidden;
+} */
+
+    .cart-roof {
+      position: absolute;
+      top: -420px;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 90px;
+
+      display: flex;
+      justify-content: space-between;
+
+      z-index: 1;
+    }
+
+    .roof-stripe {
+      flex: 1;
+      height: 100%;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+
+    .roof-stripe.red {
+      background: #ff4d4d;
+    }
+
+    .roof-stripe.white {
+      background: #ffffff;
+    }
+
+
+    /* Cloth soft curve bottom */
+    .cart-roof::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: inherit;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    @keyframes roofWave {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(1deg);
+      }
+    }
+
+    .cart-roof {
+      /* animation: roofWave 4s ease-in-out infinite; */
+      transform-origin: bottom center;
+    }
+
+    /* .cart-roof {
+  position: absolute;
+  top: -170px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(to bottom, #ffcc33, #ff9900);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+} */
+
+    /* Night Mode Roof */
+    /* body.night .cart-roof {
+  background: linear-gradient(to bottom, #444, #222);
+} */
+    /* Vertical Bulbs */
+    .vertical-lights {
+      position: absolute;
+      bottom: 60px;
+      left: 5%;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vertical-lights.right {
+      left: auto;
+      right: 5%;
+    }
+
+    .vertical-lights .bulb {
+      width: 8px;
+      height: 8px;
+      background: #ffd54f;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 200, 80, 0.8);
+      animation: bulbGlow 2s infinite alternate;
+    }
+
+   #modeToggle {
+  background: #1f7a1f;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#modeToggle:hover {
+  transform: translateY(-3px);
+}
+
+body.night #modeToggle {
+  background: #f5d76e;
+  color: #222;
+}
+
+
+    .logo {
+      position: relative;
+      z-index: 10;
+      /* margin-bottom: 20px; */
+      text-align: center;
+    }
+
+    .logo img {
+      height: 250px;
+      width: auto;
+    }
+
+   .top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0px 40px;
+  z-index: 9999;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.top-bar {
+  border-radius: 0 0 18px 18px;
+}
+
+body.night .top-bar {
+  background: rgba(20, 30, 40, 0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.logo {
+  flex: 1;
+  text-align: center;
+}
+
+.logo img {
+  height: 150px;
+  width: auto;
+  filter: drop-shadow(0 8px 15px rgba(0,0,0,0.35));
+}
+
+
+.menu-btn {
+  background: #ffb703;
+  color: #222;
+  padding: 8px 18px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+  transform: translateY(-3px);
+}
+
+
+    /* Night mode logo color */
+    body.night .logo-text {
+      color: #ffd166;
+    }
+
+    /* Button pushed to right */
+   
+body.night .cap {
+  background: linear-gradient(
+    to bottom,
+    #f2f2f2 0%,
+    #cfcfcf 40%,
+    #a6a6a6 60%,
+    #ffffff 100%
+  );
+
+  box-shadow:
+    inset 0 2px 6px rgba(255,255,255,0.9),
+    inset 0 -2px 6px rgba(0,0,0,0.6),
+    0 0 6px rgba(255,255,255,0.2);
+}
+
+/* ========== HANGING PACKET ========== */
+
+.hanging-packet-img {
+  position: absolute;
+  top: 30px;
+  left: 70px;
+
+  width: 120px;
+
+  z-index: 6;
+
+  filter:
+    saturate(1.1)
+    contrast(1.05)
+    drop-shadow(0 12px 18px rgba(0,0,0,0.25));
+
+  transition: transform 0.4s ease;
+}
+
+.hanging-packet-img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+
+body.night .hanging-packet-img {
+  filter:
+    brightness(0.9)
+    saturate(1.05)
+    drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+}
+
+.hanging-packet-img {
+  animation: swing 5s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0%,100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.cart-roof-area {
+  position: absolute;
+  top: -420px;
+  width: 100%;
+  height: 140px;
+  z-index: 5;
+}
+
+/* Roof */
+.cart-roof {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  z-index: 10; /* ABOVE packets */
+}
+
+.roof-stripe {
+  flex: 1;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+.roof-stripe.red { background: #ff4d4d; }
+.roof-stripe.white { background: white; }
+
+/* Packets */
+.packet {
+  position: absolute;
+  top: 20px;
+  z-index: 1; /* BELOW roof */
+  animation: swing 6s ease-in-out infinite;
+}
+
+.hanging-packet-img {
+  width: 90px;
+  display: block;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.25));
+}
+
+/* swing animation */
+/* @keyframes swing {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+} */
+
+.packet1 {
+  left: 18%;
+  animation-duration: 4.2s;
+  animation-delay: 0s;
+}
+
+.packet2 {
+  left: 32%;
+  animation-duration: 5.4s;
+  animation-delay: 0.8s;
+}
+
+.packet3 {
+  left: 46%;
+  animation-duration: 4.8s;
+  animation-delay: 1.6s;
+}
+
+@keyframes swing {
+
+  0% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+
+  50% {
+    transform: rotate(3deg) translateY(2px);
+  }
+
+  100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+
+}
+
+.flavour-section {
+
+  padding: 120px 20px;
+  text-align: center;
+
+  /* background:
+    radial-gradient(circle at center, #fff3d4 0%, #ffe0a3 100%); */
+/*   
+  background: linear-gradient(to bottom, #fff6d5, #e6ffe6); */
+}
+
+.flavour-title {
+
+  font-size: 38px;
+  margin-bottom: 60px;
+  color: #5a2d0c;
+}
+
+/* container */
+.flavour-container {
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+/* card */
+.flavour-card {
+
+  position: relative;
+  width: 160px;
+  height: 220px;
+  border-radius: 200px;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+}
+
+/* wooden mini shelf */
+.flavour-card::after {
+
+  content: "";
+
+  position: absolute;
+  bottom: -24px;
+
+  width: 160px;
+  height: 18px;
+
+  border-radius: 24px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #c68642 0px,
+      #c68642 20px,
+      #b57434 20px,
+      #b57434 40px
+    );
+
+  box-shadow:
+    0 6px 12px rgba(0,0,0,0.25),
+    inset 0 2px 3px rgba(255,255,255,0.4);
+
+}
+
+/* image */
+.flavour-img {
+
+  width: 180px;
+  border-radius: 200px;
+  z-index: 2;
+
+  filter:
+    drop-shadow(0 18px 22px rgba(0,0,0,0.35));
+
+  transition: 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* lift hover */
+.flavour-card:hover .flavour-img {
+
+  transform:
+    translateY(-18px)
+    scale(1.08);
+
+}
+
+/* ingredients behind */
+.ingredients {
+
+  position: absolute;
+
+  width: 155%;
+  height: 130%;
+
+  z-index: 1;
+}
+
+.ingredients span {
+
+  position: absolute;
+
+  font-size: 24px;
+
+  opacity: 0;
+
+  animation: ingredientBurst 4s infinite ease-in-out;
+}
+
+/* burst positions */
+.ingredients span:nth-child(1) {
+
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.ingredients span:nth-child(2) {
+
+  top: 30%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+.ingredients span:nth-child(3) {
+
+  top: 5%;
+  left: 50%;
+  animation-delay: 2s;
+}
+
+/* burst animation */
+@keyframes ingredientBurst {
+
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* label */
+.flavour-name {
+
+  margin-top: 24px;
+
+  font-weight: 600;
+
+  font-size: 17px;
+
+  color: #4a2c0a;
+}
+
+/* selected */
+.flavour-card.selected .flavour-img {
+
+  transform:
+    translateY(-20px)
+    scale(1.15);
+
+  filter:
+    drop-shadow(0 0 25px gold);
+
+}
+
+/* menu section css*/
+
+.menu-section {
+
+  padding: 120px 20px;
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+}
+
+/* wooden bottom half */
+.menu-section::after {
+
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 55%;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #c68642 0px,
+      #c68642 60px,
+      #b57434 60px,
+      #b57434 120px
+    );
+
+  box-shadow:
+    inset 0 12px 25px rgba(0,0,0,0.25),
+    inset 0 -6px 12px rgba(0,0,0,0.2);
+
+  z-index: 0;
+
+}
+
+/* subtle wood grain */
+.menu-section::before {
+
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 55%;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.05),
+      rgba(0,0,0,0.05) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+
+  z-index: 1;
+
+}
+
+/* bring cards above wood */
+.menu-container {
+  position: relative;
+  z-index: 3;
+}
+
+.menu-section {
+
+  padding: 120px 20px;
+
+  text-align: center;
+
+}
+
+.menu-title {
+
+  font-size: 42px;
+  margin-bottom: 60px;
+  color: #5a2d0c;
+
+}
+
+.menu-container {
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 50px;
+
+}
+
+/* card */
+.menu-card {
+
+  width: 250px;
+
+  padding: 25px;
+
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.45);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.25);
+
+  transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+
+}
+
+/* hover */
+.menu-card:hover {
+
+  transform: translateY(-15px);
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.35);
+
+}
+
+/* plate */
+
+.plate {
+
+  position: relative;
+
+  width: 200px;
+  
+
+  margin: auto;
+  z-index: 5;
+  overflow: visible;
+}
+
+/* shadow touching wood */
+.plate::after {
+
+  content: "";
+
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+
+  width: 70%;
+  height: 18px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.05),
+    transparent
+  );
+
+  border-radius: 50%;
+
+  z-index: -1;
+
+}
+
+
+.plate-base {
+
+  width: 100%;
+  height: 140px;
+
+  filter:
+    drop-shadow(0 20px 30px rgba(0,0,0,0.35));
+
+}
+
+.food-img {
+
+  position: absolute;
+
+  top: 40%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 120px;
+
+}
+
+/* info */
+.menu-info {
+
+  margin-top: 15px;
+  background-color: #ffffff;
+
+}
+
+.food-name {
+
+  font-size: 20px;
+  font-weight: 600;
+
+}
+
+.food-price {
+
+  font-size: 18px;
+  color: #1f7a1f;
+  font-weight: bold;
+
+}
+
+.order-btn {
+
+  margin-top: 10px;
+
+  padding: 8px 20px;
+
+  border-radius: 20px;
+
+  border: none;
+
+  background: linear-gradient(45deg,#ff9800,#ff5722);
+
+  color: white;
+
+  cursor: pointer;
+
+}
+
+body.night .menu-card {
+
+  background: rgba(30,40,55,0.6);
+
+}
+
+body.night .food-price {
+
+  color: #ffd166;
+
+}
+
+/* masala particles*/
+.masala-particles {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 60%;
+
+  pointer-events: none;
+
+  z-index: 2;   /* ABOVE wood */
+}
+
+
+.masala {
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  opacity: 0.8;
+
+  animation: masalaFloat linear forwards;
+
+}
+
+.masala.red { background: #ff5722; }
+.masala.yellow { background: #ffcc33; }
+.masala.green { background: #4caf50; }
+.masala.brown { background: #8b4513; }
+
+@keyframes masalaFloat {
+
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-300px);
+    opacity: 0;
+  }
+
+}
+
+@keyframes spiceFloat {
+
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-300px) rotate(360deg);
+    opacity: 0;
+  }
+
+}
+
+.masala-particles span {
+
+  filter: blur(0.3px);
+
+  pointer-events: none;
+
+}
+
+.spice-burst {
+  position: fixed;
+  font-size: 12px;
+  pointer-events: none;
+  animation: spiceBurstAnim 900ms ease-out forwards;
+  z-index: 1;
+}
+
+@keyframes spiceBurstAnim {
+
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(calc(-50% + var(--x)),
+                calc(-50% + var(--y)))
+      scale(1.4)
+      rotate(360deg);
+
+    opacity: 0;
+  }
+
+}
+
+
+.spice-trail {
+
+  position: fixed;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 9999;
+
+  animation: spiceFade 0.8s linear forwards;
+
+}
+
+@keyframes spiceFade {
+
+  to {
+
+    transform: translateY(-15px) scale(0.3);
+    opacity: 0;
+
+  }
+
+}
+
+
+.spice-field {
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 60%;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+}
+
+
+.spice-particle {
+
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  will-change: transform;
+
+}
+
+/* spice colors */
+.spice-red {
+  background: #ff3b3b;
+  box-shadow: 0 0 6px rgba(255,0,0,0.6);
+}
+
+.spice-green {
+  background: #4caf50;
+  box-shadow: 0 0 6px rgba(0,255,100,0.5);
+}
+
+.spice-yellow {
+  background: #ffc107;
+  box-shadow: 0 0 6px rgba(255,200,0,0.6);
+}
+
+.spice-black {
+  background: #222;
+}
+
+.spice-brown {
+  background: #6d4c41;
+}
+
+.spice
+{
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 30% 30%,
+    #ffcc55,
+    #cc3300);
+
+  box-shadow:
+    0 0 4px rgba(255,180,50,0.6);
+
+  pointer-events: none;
+}
+
+.plate {
+  position: relative;
+  overflow: visible;
+}
+
+.steam-container {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.steam {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 56px;
+  height: 60px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,0.9) 0%,
+    rgba(255,255,255,0.25) 40%,
+    rgba(255,255,255,0.9) 70%
+  );
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: steamRise linear forwards;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateX(-50%) translateY(0) scale(.6);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: .8;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(-150px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+
+/*dark Mode*/
+/* =========================================
+   GLOBAL DARK MODE FIX
+========================================= */
+
+body.night {
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: #e8eef5;
+}
+
+/* headings */
+body.night h1,
+body.night h2,
+body.night h3 {
+  color: #ffd166;
+}
+
+/* paragraphs */
+body.night p {
+  color: #cfd8e3;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+body.night .top-bar {
+  background: rgba(15,25,35,0.7);
+}
+
+
+/* =========================================
+   FLAVOUR SECTION
+========================================= */
+
+body.night .flavour-section {
+  background: linear-gradient(to bottom, #0f2027, #1a2d3a);
+}
+
+body.night .flavour-title {
+  color: #ffd166;
+}
+
+body.night .flavour-name {
+  color: #e8eef5;
+}
+
+
+/* =========================================
+   MENU SECTION
+========================================= */
+
+body.night .menu-section::after {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #5a3319 0px,
+      #5a3319 60px,
+      #3e2412 60px,
+      #3e2412 120px
+    );
+}
+
+body.night .menu-section::before {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.03),
+      rgba(255,255,255,0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+
+/* menu cards */
+body.night .menu-card {
+
+  background: rgba(20,30,45,0.65);
+
+  backdrop-filter: blur(14px);
+
+  color: #e8eef5;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.6);
+}
+
+body.night .menu-card:hover {
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.8);
+}
+
+/* menu text */
+body.night .food-name {
+  color: #ffffff;
+}
+
+body.night .food-price {
+  color: #ffd166;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+body.night .order-btn {
+  background: linear-gradient(45deg,#ffd166,#ff9800);
+  color: #222;
+}
+
+
+/* =========================================
+   WOODEN CART BOARD
+========================================= */
+
+body.night .cart-board {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #5a3319 0px,
+      #5a3319 30px,
+      #3e2412 30px,
+      #3e2412 60px
+    );
+}
+
+
+/* =========================================
+   STEAM VISIBILITY FIX
+========================================= */
+
+body.night .steam {
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,0.95) 0%,
+    rgba(255,255,255,0.35) 40%,
+    rgba(255,255,255,0.95) 70%
+  );
+
+}
+
+body,
+.menu-card,
+.flavour-section,
+.menu-section,
+.top-bar {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.mode-toggle {
+
+  position: relative;
+
+  width: 64px;
+  height: 32px;
+
+  border-radius: 30px;
+  border: none;
+
+  cursor: pointer;
+
+  background: linear-gradient(45deg,#ffd166,#ff9800);
+
+  transition: background 0.4s ease;
+
+  display: flex;
+  align-items: center;
+
+  padding: 4px;
+
+}
+
+
+/* sliding circle knob */
+.mode-toggle::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  left: 4px;
+
+  transition: transform 0.4s ease;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+
+}
+
+
+/* night mode knob position */
+body.night .mode-toggle::before {
+
+  transform: translateX(32px);
+
+}
+
+
+/* icons */
+.mode-toggle .icon {
+
+  position: absolute;
+
+  font-size: 16px;
+
+  z-index: 2;
+
+}
+
+/* sun left */
+.mode-toggle .sun {
+
+  left: 8px;
+
+  opacity: 1;
+
+  transition: opacity 0.3s ease;
+
+}
+
+/* moon right */
+.mode-toggle .moon {
+
+  right: 8px;
+
+  opacity: 0.5;
+
+  transition: opacity 0.3s ease;
+
+}
+
+
+/* night mode icon visibility */
+body.night .mode-toggle {
+
+  background: linear-gradient(45deg,#2c5364,#0f2027);
+
+}
+
+body.night .mode-toggle .sun {
+
+  opacity: 0.3;
+
+}
+
+body.night .mode-toggle .moon {
+
+  opacity: 1;
+
+}
+
+body.night .mode-toggle .moon {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255,255,200,0.8));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <script>
+    for (let i = 0; i < 14; i++) {
+      const puri = document.createElement('div');
+      puri.className = 'puri';
+      puri.style.left = Math.random() * 100 + 'vw';
+      puri.style.animationDuration = 10 + Math.random() * 8 + 's';
+      document.body.appendChild(puri);
+    }
+
+    // for (let i = 0; i < 8; i++) {
+    //   const mint = document.createElement('div');
+    //   mint.className = 'mint';
+    //   mint.style.top = Math.random() * 100 + 'vh';
+    //   mint.style.animationDelay = Math.random() * 10 + 's';
+    //   document.body.appendChild(mint);
+    // }
+
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('card')) {
+        const splash = document.createElement('div');
+        splash.className = 'splash';
+        splash.style.left = e.offsetX + 'px';
+        splash.style.top = e.offsetY + 'px';
+        e.target.appendChild(splash);
+        setTimeout(() => splash.remove(), 600);
+      }
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.bottle').forEach(bottle => {
+      bottle.addEventListener('click', () => {
+        bottle.classList.add('squeeze');
+        setTimeout(() => bottle.classList.remove('squeeze'), 400);
+      });
+    });
+  </script>
+
+
+  <script>
+
+function selectFlavour(card) {
+
+  document.querySelectorAll(".flavour-card")
+    .forEach(c => c.classList.remove("selected"));
+
+  card.classList.add("selected");
+
+}
+
+</script>
+<script>
+
+document.addEventListener("mousemove", function(e) {
+
+  const spice = document.createElement("div");
+
+  spice.className = "spice-trail";
+
+  const colors = ["#ff5722","#ffcc33","#4caf50","#8b4513"];
+
+  spice.style.background =
+    colors[Math.floor(Math.random()*colors.length)];
+
+  spice.style.left = e.clientX + "px";
+  spice.style.top = e.clientY + "px";
+
+  document.body.appendChild(spice);
+
+  setTimeout(() => spice.remove(), 800);
+
+});
+
+</script>
+
+<script>
+  const field = document.querySelector(".spice-field");
+const plates = document.querySelectorAll(".plate");
+
+const particles = [];
+
+const mouse = { x: 0, y: 0 };
+
+document.addEventListener("mousemove", e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+
+// Create spices
+function createSpice(x, y)
+{
+  const spice = document.createElement("div");
+  spice.className = "spice";
+
+  field.appendChild(spice);
+
+  particles.push({
+    el: spice,
+    x: x,
+    y: y,
+    vx: (Math.random() - 0.5) * 1.5,
+    vy: Math.random() * -1.5,
+    gravity: 0.04,
+    friction: 0.98,
+    magnetism: 0.15,
+    settle: false
+  });
+}
+
+
+// Spawn initial spices
+for(let i = 0; i < 40; i++)
+{
+  createSpice(
+    Math.random() * window.innerWidth,
+    window.innerHeight * 0.6 + Math.random()*200
+  );
+}
+
+
+// Physics animation
+function animate()
+{
+  particles.forEach(p => {
+
+    // cursor attraction
+    const dx = mouse.x - p.x;
+    const dy = mouse.y - p.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if(dist < 120)
+    {
+      p.vx += dx * 0.0008;
+      p.vy += dy * 0.0008;
+    }
+
+
+    // gravity
+    p.vy += p.gravity;
+
+
+    // friction
+    p.vx *= p.friction;
+    p.vy *= p.friction;
+
+
+    // update position
+    p.x += p.vx;
+    p.y += p.vy;
+
+
+    // plate collision detection
+    plates.forEach(plate => {
+
+      const rect = plate.getBoundingClientRect();
+
+      if(
+        p.x > rect.left &&
+        p.x < rect.right &&
+        p.y > rect.top &&
+        p.y < rect.bottom
+      )
+      {
+        // settle on plate
+        p.vy *= -0.3;
+        p.vx *= 0.7;
+      }
+
+    });
+
+
+    // floor collision
+    if(p.y > window.innerHeight - 80)
+    {
+      p.y = window.innerHeight - 80;
+      p.vy *= -0.3;
+    }
+
+
+    p.el.style.transform =
+      `translate(${p.x}px, ${p.y}px)`;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+<script>
+  function createSteam(container)
+{
+  const steam = document.createElement("div");
+
+  steam.className = "steam";
+
+  steam.style.left = 40 + Math.random() * 40 + "px";
+
+  steam.style.animationDuration =
+    2 + Math.random() * 2 + "s";
+
+  container.appendChild(steam);
+
+  setTimeout(() =>
+  {
+    steam.remove();
+  }, 4000);
+}
+
+
+// Apply steam to all plates
+document.querySelectorAll(".steam-container").forEach(container => {
+
+  setInterval(() => {
+
+    const steam = document.createElement("div");
+
+    steam.className = "steam";
+
+    steam.style.left = (30 + Math.random()*60) + "px";
+
+    steam.style.animationDuration =
+      (2 + Math.random()*2) + "s";
+
+    container.appendChild(steam);
+
+    setTimeout(() => steam.remove(), 4000);
+
+  }, 500);
+
+});
+
+
+</script>
+  <header>
+    <div class="top-bar">
+
+  <button class="menu-btn" onclick="scrollToMenu()">
+  🍽 Menu
+</button>
+
+
+  <div class="logo">
+    <img src="logo.png" alt="Pani Puri Festival Logo">
+  </div>
+
+  <button id="modeToggle" class="mode-toggle">
+
+  <span class="icon sun">☀️</span>
+  <span class="icon moon">🌙</span>
+
+</button>
+
+
+</div>
+
+
+    <!-- <div class="street-light"></div> -->
+
+
+    <h1>Pani Puri Festival</h1>
+    <p>Street-style flavours • Fresh & fiery</p>
+
+    <!-- <div class="bottles">
+    <div class="bottle" style="background:#2ecc71; animation-delay:0s"></div>
+    <div class="bottle" style="background:#e74c3c; animation-delay:0.1s"></div>
+    <div class="bottle" style="background:#f1c40f; animation-delay:0.2s"></div>
+    <div class="bottle" style="background:#e67e22; animation-delay:0.3s"></div>
+    <div class="bottle" style="background:#9acd32; animation-delay:0.4s"></div>
+    <div class="bottle" style="background:#27ae60; animation-delay:0.5s"></div>
+  </div> -->
+
+    <!-- <div class="bottles" >
+  <div class="bottle mint" style="background:#2ecc71;"></div>
+  <div class="bottle spicy" style="background:#e74c3c;"></div>
+  <div class="bottle sweet" style="background:#f1c40f;"></div>
+  <div class="bottle jeera" style="background:#e67e22;"></div>
+  <div class="bottle hing" style="background:#9acd32;"></div>
+  <div class="bottle lemon" style="background:#27ae60;"></div>
+</div> -->
+
+    <div class="bottles">
+      <div class="bottle mint">
+        <div class="cap"></div>
+      </div>
+      <div class="bottle spicy">
+        <div class="cap"></div>
+      </div>
+      <div class="bottle sweet">
+        <div class="cap"></div>
+      </div>
+      <div class="bottle jeera">
+        <div class="cap"></div>
+      </div>
+      <div class="bottle hing">
+        <div class="cap"></div>
+      </div>
+      <div class="bottle lemon">
+        <div class="cap"></div>
+      </div>
+    </div>
+    <div class="cart-container">
+    
+      <!-- <div class="cart-lights">
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+</div>
+
+  <div class="cart-board"></div>
+  <div class="cart-cloth"></div>
+  <div class="cart-wheel left"></div>
+  <div class="cart-wheel right"></div> -->
+      <div class="cart-container">
+
+
+
+        <!-- Roof -->
+        <div class="cart-roof">
+        <!-- Roof Area -->
+<div class="cart-roof-area">
+
+  <!-- PACKETS (behind roof) -->
+  <div class="packet packet1" >
+    <img src="pani-puri-packet.png" class="hanging-packet-img">
+  </div>
+
+  <div class="packet packet2" >
+    <img src="pani-puri-packet.png" class="hanging-packet-img">
+  </div>
+
+  <div class="packet packet3" >
+    <img src="pani-puri-packet.png" class="hanging-packet-img">
+  </div>
+
+  <!-- ROOF STRIPES (above packets) -->
+  <div class="cart-roof">
+    <div class="roof-stripe red"></div>
+    <div class="roof-stripe white"></div>
+    <div class="roof-stripe red"></div>
+    <div class="roof-stripe white"></div>
+    <div class="roof-stripe red"></div>
+    <div class="roof-stripe white"></div>
+    <div class="roof-stripe red"></div>
+    <div class="roof-stripe white"></div>
+  </div>
+
+</div>
+
+
+
+          
+        </div>
+
+
+        <!-- Frame -->
+        <div class="cart-frame">
+          <div class="cart-pole left"></div>
+          <div class="cart-pole right"></div>
+          <div class="cart-top-bar"></div>
+        </div>
+
+        <!-- Board + Cloth + Wheels -->
+        <div class="cart-board"></div>
+        <div class="cart-cloth"></div>
+        <div class="cart-wheel left"></div>
+        <div class="cart-wheel right"></div>
+
+      </div>
+
+    </div>
+
+
+  </header>
+
+  <!-- <section>
+    <h2>Pani Puri Flavours</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="flavour-dot" style="background:#2ecc71"></div>Mint Blast<div class="chilli"></div>
+      </div>
+      <div class="card">
+        <div class="flavour-dot" style="background:#e74c3c"></div>Spicy Garlic<div class="chilli"></div>
+      </div>
+      <div class="card">
+        <div class="flavour-dot" style="background:#f1c40f"></div>Sweet Imli<div class="chilli"></div>
+      </div>
+      <div class="card">
+        <div class="flavour-dot" style="background:#e67e22"></div>Jeera Punch<div class="chilli"></div>
+      </div>
+      <div class="card">
+        <div class="flavour-dot" style="background:#9acd32"></div>Hing Magic<div class="chilli"></div>
+      </div>
+      <div class="card">
+        <div class="flavour-dot" style="background:#27ae60"></div>Pudina Lemon<div class="chilli"></div>
+      </div>
+    </div>
+  </section> -->
+
+<!-- ================= FLAVOUR SECTION ================= -->
+<section class="flavour-section">
+
+<h2 class="flavour-title">Choose Your Flavour</h2>
+
+<div class="flavour-container">
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>🌿</span>
+<span>🍃</span>
+<span>🌿</span>
+</div>
+<img src="mint-pani.png" class="flavour-img">
+<div class="flavour-name">Mint Blast</div>
+</div>
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>🌶️</span>
+<span>🧄</span>
+<span>🌶️</span>
+</div>
+<img src="spicy-pani.png" class="flavour-img">
+<div class="flavour-name">Spicy Garlic</div>
+</div>
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>🍯</span>
+<span>🫘</span>
+<span>🍯</span>
+</div>
+<img src="sweet-pani.png" class="flavour-img">
+<div class="flavour-name">Sweet Imli</div>
+</div>
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>✨</span>
+<span>🌰</span>
+<span>✨</span>
+</div>
+<img src="jeera-pani.png" class="flavour-img">
+<div class="flavour-name">Jeera Punch</div>
+</div>
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>🔥</span>
+<span>🌶️</span>
+<span>🔥</span>
+</div>
+<img src="hing-pani.png" class="flavour-img">
+<div class="flavour-name">Hing Attack</div>
+</div>
+
+<div class="flavour-card" onclick="selectFlavour(this)">
+<div class="ingredients">
+<span>🍋</span>
+<span>🌿</span>
+<span>🍋</span>
+</div>
+<img src="classic-pani.png" class="flavour-img">
+<div class="flavour-name">Classic Mumbai</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="menu" class="menu-section">
+
+
+  <h2 class="menu-title">Street Menu</h2>
+
+  <div class="menu-container">
+
+    <!-- Pani Puri -->
+    <div class="">
+
+      <div class="plate menu-item">
+        <img src="steel-plate.png" class="plate-base">
+        <img src="panipuri.png" class="food-img">
+        <div class="steam-container"></div>
+      </div>
+
+      <div class="menu-info menu-card">
+        <div class="food-name">Pani Puri</div>
+        <div class="food-price">₹30</div>
+        <button class="order-btn">Order</button>
+      </div>
+
+    </div>
+
+
+    <!-- Samosa -->
+    <div class="">
+
+      <div class="plate menu-item">
+        <img src="steel-plate.png" class="plate-base">
+        <img src="samosa.png" class="food-img">
+        <div class="steam-container"></div>
+      </div>
+
+      <div class="menu-info menu-card">
+        <div class="food-name">Samosa</div>
+        <div class="food-price">₹25</div>
+        <button class="order-btn">Order</button>
+      </div>
+
+    </div>
+
+
+    <!-- Vada Pav -->
+    <div class="">
+
+      <div class="plate menu-item">
+        <img src="steel-plate.png" class="plate-base">
+        <img src="vadapav.png" class="food-img">
+        <div class="steam-container"></div>
+      </div>
+
+      <div class="menu-info menu-card">
+        <div class="food-name">Vada Pav</div>
+        <div class="food-price">₹35</div>
+        <button class="order-btn">Order</button>
+      </div>
+
+    </div>
+
+
+    <!-- Kachori -->
+    <div class="">
+
+      <div class="plate menu-item">
+        <img src="steel-plate.png" class="plate-base">
+        <img src="kachori.png" class="food-img">
+        <div class="steam-container"></div>
+      </div>
+
+      <div class="menu-info menu-card">
+        <div class="food-name">Kachori</div>
+        <div class="food-price">₹30</div>
+        <button class="order-btn">Order</button>
+      </div>
+
+    </div>
+
+
+  </div>
+   <div class="spice-field"></div>
+  <div class="masala-particles"></div>
+
+</section>
+
+
+  <a class="whatsapp" href="https://wa.me/919999999999" target="_blank">🛵 Order on WhatsApp</a>
+
+  <footer>
+    Created with 💕 and ֎🇦🇮 by Anshita Jawney
+  </footer>
+  <script>
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const wheels = document.querySelectorAll(".cart-wheel");
+
+      wheels.forEach(wheel => {
+        wheel.style.transform = `rotate(${scrollY * 0.3}deg)`;
+      });
+    });
+  </script>
+<script>
+const masalaContainer = document.querySelector('.masala-particles');
+
+const spices = [
+  "🌶️", // red chilli
+  "🌿", // coriander
+  "🟡", // haldi
+  "⚫", // black pepper
+  "🟤", // clove
+  "✨"  // spice dust
+];
+
+function createSpice() {
+
+  const spice = document.createElement("span");
+
+  spice.innerHTML = spices[Math.floor(Math.random() * spices.length)];
+
+  spice.style.position = "absolute";
+  spice.style.left = Math.random() * 100 + "%";
+  spice.style.bottom = "-20px";
+
+  spice.style.fontSize = (14 + Math.random() * 18) + "px";
+
+  spice.style.opacity = Math.random() * 0.6 + 0.3;
+
+  spice.style.transform = `rotate(${Math.random()*360}deg)`;
+
+  spice.style.animation = `
+    spiceFloat ${6 + Math.random() * 6}s linear forwards
+  `;
+
+  masalaContainer.appendChild(spice);
+
+  setTimeout(() => spice.remove(), 12000);
+}
+
+setInterval(createSpice, 400);
+</script>
+
+<script>
+
+const burstSpices = ["🌶️","🌿","⚫","🟡","🟤","✨"];
+
+document.querySelectorAll('.plate').forEach(plate => {
+
+  plate.addEventListener('mouseenter', function() {
+
+    const rect = plate.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    for(let i = 0; i < 14; i++) {
+
+      const spice = document.createElement("span");
+
+      spice.className = "spice-burst";
+
+      spice.innerHTML =
+        burstSpices[Math.floor(Math.random()*burstSpices.length)];
+
+      spice.style.left = centerX + "px";
+      spice.style.top = centerY + "px";
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 60 + Math.random() * 90;
+
+      const x = Math.cos(angle) * distance + "px";
+      const y = Math.sin(angle) * distance + "px";
+
+      spice.style.setProperty("--x", x);
+      spice.style.setProperty("--y", y);
+
+      document.body.appendChild(spice);
+
+      setTimeout(() => spice.remove(), 900);
+
+    }
+
+  });
+
+});
+
+</script>
+
+<script>
+
+window.addEventListener("DOMContentLoaded", () => {
+
+  const containers =
+    document.querySelectorAll(".steam-container");
+
+  containers.forEach(container => {
+
+    setInterval(() => {
+
+      const steam =
+        document.createElement("div");
+
+      steam.className = "steam";
+
+      steam.style.left =
+        (40 + Math.random()*40) + "px";
+
+      steam.style.animationDuration =
+        (2 + Math.random()*2) + "s";
+
+      container.appendChild(steam);
+
+      setTimeout(() => steam.remove(), 4000);
+
+    }, 600);
+
+  });
+
+});
+
+</script>
+<script>
+
+document.addEventListener("DOMContentLoaded", function()
+{
+
+  const toggleBtn = document.getElementById("modeToggle");
+
+  if(!toggleBtn)
+  {
+    console.log("modeToggle button not found");
+    return;
+  }
+
+  // Load saved mode
+  const savedMode = localStorage.getItem("mode");
+
+  if(savedMode === "night")
+  {
+    document.body.classList.add("night");
+  }
+
+  // Toggle click
+  toggleBtn.addEventListener("click", function()
+  {
+
+    document.body.classList.toggle("night");
+
+    if(document.body.classList.contains("night"))
+    {
+      localStorage.setItem("mode", "night");
+    }
+    else
+    {
+      localStorage.setItem("mode", "day");
+    }
+
+  });
+
+});
+
+</script>
+<script>
+
+function scrollToMenu()
+{
+  const menuSection = document.getElementById("menu");
+
+  menuSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+</script>
+
+</body>
+
+</html>
